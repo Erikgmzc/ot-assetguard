@@ -1,4 +1,5 @@
 # OT-AssetGuard
+[![CI Tests](https://github.com/Erikgmzc/ot-assetguard/actions/workflows/tests.yml/badge.svg)](https://github.com/Erikgmzc/ot-assetguard/actions/workflows/tests.yml)
 
 OT-AssetGuard es una aplicación web para gestionar el inventario de activos industriales y las incidencias asociadas a entornos OT (Operational Technology).
 
