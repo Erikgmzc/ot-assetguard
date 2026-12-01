@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
 
     // Activos (consulta general para admin y técnico)
     Route::get('/assets', [AssetController::class, 'index'])->name('assets.index');
+    Route::get('/assets/export/csv', [AssetController::class, 'exportCsv'])->name('assets.export');
 
     // Incidencias (admin y técnico)
     Route::get('/incidents', [IncidentController::class, 'index'])->name('incidents.index');
@@ -53,6 +54,7 @@ Route::middleware('auth')->group(function () {
 
     // Detalle de activo (siempre después de /assets/create)
     Route::get('/assets/{asset}', [AssetController::class, 'show'])->name('assets.show');
+    
 });
 
 require __DIR__.'/auth.php';

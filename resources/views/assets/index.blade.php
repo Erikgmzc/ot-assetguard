@@ -1,16 +1,17 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-               {{ __('OT / Network Asset Inventory') }}
-            </h2>
-            @if(auth()->user()->isAdmin())
-                <a href="{{ route('assets.create') }}"
-                   class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">
-                    + {{ __('New Asset') }}
+        <div class="flex items-center gap-2">
+                <a href="{{ route('assets.export') }}"
+                   class="px-3 py-1.5 bg-white border border-zinc-300 text-zinc-700 text-xs font-medium rounded hover:bg-zinc-100 transition">
+                    {{ __('Export CSV') }}
                 </a>
-            @endif
-        </div>
+                @if(auth()->user()->isAdmin())
+                    <a href="{{ route('assets.create') }}"
+                       class="px-3 py-1.5 bg-zinc-900 text-white text-xs font-medium rounded hover:bg-zinc-800 transition">
+                        {{ __('+ Register asset') }}
+                    </a>
+                @endif
+            </div>
     </x-slot>
 
     <div class="py-8">

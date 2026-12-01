@@ -1,58 +1,241 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OT-AssetGuard
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+OT-AssetGuard es una aplicación web para gestionar el inventario de activos industriales y las incidencias asociadas a entornos OT (Operational Technology).
 
-## About Laravel
+Permite consultar PLC, switches, firewalls, HMI y servidores; registrar incidencias; controlar cambios mediante registros de auditoría y separar permisos entre administradores y técnicos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tabla de contenidos
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- [Características](#características)
+- [Tecnologías](#tecnologías)
+- [Requisitos](#requisitos)
+- [Instalación](#instalación)
+- [Usuarios de prueba](#usuarios-de-prueba)
+- [Ejecución de pruebas](#ejecución-de-pruebas)
+- [Capturas](#capturas)
+- [Seguridad](#seguridad)
+- [Estructura principal](#estructura-principal)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Características
 
-## Learning Laravel
+- Inventario de activos industriales.
+- Gestión de estados: operativo, mantenimiento, crítico y baja.
+- Registro y actualización de incidencias.
+- Clasificación de incidencias por severidad.
+- Control de acceso por roles:
+  - `admin`: administración de activos y consulta de auditoría.
+  - `tecnico`: consulta de activos y gestión de incidencias.
+- Registro automático de acciones relevantes en logs de auditoría.
+- Exportación del inventario a CSV con UTF-8.
+- Interfaz disponible en español e inglés.
+- Búsqueda y filtrado de activos desde el navegador.
+- Cabeceras HTTP destinadas a mejorar la seguridad de la aplicación.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tecnologías
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Componente | Tecnología |
+| --- | --- |
+| Backend | PHP 8.3+ y Laravel 13 |
+| Base de datos | SQLite |
+| Frontend | Blade, Tailwind CSS y JavaScript |
+| Autenticación | Laravel Breeze |
+| Pruebas | PHPUnit |
+| Gestión de paquetes | Composer y npm |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Requisitos
 
-## Agentic Development
+Instala previamente:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- PHP 8.3 o superior.
+- Composer.
+- Node.js y npm.
+- Extensiones PHP habituales de Laravel, entre ellas:
+  - `pdo_sqlite`
+  - `mbstring`
+  - `openssl`
+  - `fileinfo`
+
+Comprueba las versiones disponibles:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php --version
+composer --version
+node --version
+npm --version
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Instalación
 
-## Contributing
+Desde una terminal, situado en la carpeta del proyecto:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Instalar las dependencias
 
-## Code of Conduct
+```bash
+composer install
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Crear el archivo de entorno
 
-## Security Vulnerabilities
+En Linux o macOS:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env
+```
 
-## License
+En Windows PowerShell:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```powershell
+Copy-Item .env.example .env
+```
+
+### 3. Configurar la aplicación
+
+```bash
+php artisan key:generate
+```
+
+El proyecto utiliza SQLite. Asegúrate de que existe el archivo:
+
+```text
+database/database.sqlite
+```
+
+Si no existe, créalo antes de ejecutar las migraciones.
+
+En Windows PowerShell:
+
+```powershell
+New-Item database/database.sqlite -ItemType File -Force
+```
+
+En Linux o macOS:
+
+```bash
+touch database/database.sqlite
+```
+
+### 4. Ejecutar las migraciones y cargar datos
+
+```bash
+php artisan migrate --seed
+```
+
+### 5. Compilar los recursos frontend
+
+Para generar los archivos finales:
+
+```bash
+npm run build
+```
+
+Para desarrollo, con recarga automática:
+
+```bash
+npm run dev
+```
+
+### 6. Iniciar el servidor
+
+En otra terminal:
+
+```bash
+php artisan serve
+```
+
+Abre en el navegador:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Usuarios de prueba
+
+Las credenciales siguientes se crean al ejecutar `php artisan migrate --seed`.
+
+| Rol | Nombre | Correo electrónico | Contraseña |
+| --- | --- | --- | --- |
+| Administrador | Administrador OT | `admin@otguard.local` | `password123` |
+| Técnico | Técnico de Planta | `tecnico@otguard.local` | `password123` |
+
+## Ejecución de pruebas
+
+Ejecuta toda la suite:
+
+```bash
+php artisan test
+```
+
+Ejecuta únicamente las pruebas de seguridad y control de roles:
+
+```bash
+php artisan test --filter=SecurityAndRbacTest
+```
+
+Las pruebas cubren, entre otros aspectos:
+
+- Presencia de cabeceras de seguridad.
+- Prohibición de rutas administrativas para usuarios con rol `tecnico`.
+- Validación de direcciones IPv4.
+- Impedimento de direcciones IP duplicadas.
+- Registro de acciones de auditoría.
+- Exportación correcta del inventario CSV.
+
+## Capturas
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Inventario de activos
+
+![Inventario de activos](docs/screenshots/assets.png)
+
+### Logs de auditoría
+
+![Logs de auditoría](docs/screenshots/audit-logs.png)
+
+## Seguridad
+
+La aplicación incorpora las siguientes medidas:
+
+- Autenticación mediante Laravel Breeze.
+- Control de acceso basado en roles (RBAC).
+- Middleware propio para restringir rutas administrativas.
+- Validación de datos en el servidor.
+- Validación de direcciones IPv4.
+- Protección frente a asignación masiva mediante atributos `fillable`.
+- Uso de Eloquent ORM para consultas a la base de datos.
+- Protección CSRF incluida en las peticiones del framework.
+- Registro de auditoría de acciones críticas.
+- Cabeceras de seguridad HTTP, como `X-Frame-Options`, `X-Content-Type-Options` y `Referrer-Policy`.
+
+## Estructura principal
+
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   ├── Middleware/
+│   └── Requests/
+└── Models/
+
+database/
+├── migrations/
+├── seeders/
+└── database.sqlite
+
+resources/
+├── css/
+├── js/
+└── views/
+
+routes/
+└── web.php
+
+tests/
+└── Feature/
+
+docs/
+└── screenshots/
+```

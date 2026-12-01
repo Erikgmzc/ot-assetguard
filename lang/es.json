@@ -104,5 +104,21 @@
     "severity.critica": "Crítica",
     "incident_status.abierta": "Abierta",
     "incident_status.en_proceso": "En proceso",
-    "incident_status.resuelta": "Resuelta"
+    "incident_status.resuelta": "Resuelta",
+    "Export CSV": "Exportar CSV",
+    "Asset name": "Nombre del activo",
+    "IPv4 Address": "Dirección IPv4",
+    "Firmware version (optional)": "Versión de firmware (opcional)",
+    "Register new asset": "Registrar nuevo activo",
+    "Save asset": "Guardar activo",
+    "Edit asset": "Editar activo",
+    "Update asset": "Actualizar activo",
+    "Back to inventory": "Volver al inventario",
+    "Last updated": "Última actualización",
+    "Report new incident": "Reportar nueva incidencia",
+    "Technical description": "Descripción técnica",
+    "Register incident": "Registrar incidencia",
+    "Associated incidents": "Incidencias asociadas",
+    "No incidents registered for this asset.": "Este activo no tiene incidencias registradas.",
+    "OT / Network Inventory & Audit": "Inventario OT / Red y Auditoría"
 }
