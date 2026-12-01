@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Registro de Auditoría (Solo Admin)</h2>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('Audit Log (Admin Only)') }}</h2>
     </x-slot>
 
     <div class="py-8">
@@ -10,12 +10,12 @@
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase">
                             <tr>
-                                <th class="px-4 py-3">Fecha</th>
-                                <th class="px-4 py-3">Usuario</th>
-                                <th class="px-4 py-3">Acción</th>
-                                <th class="px-4 py-3">Objetivo</th>
-                                <th class="px-4 py-3">IP Origen</th>
-                                <th class="px-4 py-3">Detalles</th>
+                                <th class="px-4 py-3">{{ __('Date') }}</th>
+                                <th class="px-4 py-3">{{ __('User') }}</th>
+                                <th class="px-4 py-3">{{ __('Action') }}</th>
+                                <th class="px-4 py-3">{{ __('Target') }}</th>
+                                <th class="px-4 py-3">{{ __('Source IP') }}</th>
+                                <th class="px-4 py-3">{{ __('Details') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
@@ -25,7 +25,7 @@
                                         {{ $log->created_at->format('d/m/Y H:i:s') }}
                                     </td>
                                     <td class="px-4 py-3 font-medium text-gray-900">
-                                        {{ $log->user?->name ?? 'Sistema' }}
+                                        {{ $log->user?->name ?? __('System') }}
                                     </td>
                                     <td class="px-4 py-3 font-mono text-xs text-indigo-700">{{ $log->action }}</td>
                                     <td class="px-4 py-3 text-gray-700">{{ $log->target_type }} #{{ $log->target_id }}</td>
@@ -37,7 +37,7 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="px-4 py-6 text-center text-gray-500">
-                                        Todavía no hay eventos registrados en la auditoría.
+                                        {{ __('No audit events registered yet.') }}
                                     </td>
                                 </tr>
                             @endforelse

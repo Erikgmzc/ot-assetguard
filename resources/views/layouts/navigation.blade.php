@@ -16,15 +16,15 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                     <x-nav-link :href="route('assets.index')" :active="request()->routeIs('assets.*')">
-                        {{ __('Activos') }}
+                        {{ __('Assets') }}
                     </x-nav-link>
                     <x-nav-link :href="route('incidents.index')" :active="request()->routeIs('incidents.*')">
-    {{ __('Incidencias') }}
-</x-nav-link>
+                        {{ __('Incidents') }}
+                    </x-nav-link>
 
 @if(auth()->user()->isAdmin())
     <x-nav-link :href="route('audit-logs.index')" :active="request()->routeIs('audit-logs.*')">
-        {{ __('Auditoría') }}
+        {{ __('Audit') }}
     </x-nav-link>
 @endif
                 </div>
@@ -32,6 +32,16 @@
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
+                <div class="flex items-center border border-zinc-200 rounded overflow-hidden font-mono text-xs mr-3">
+    <a href="{{ route('locale.switch', 'es') }}"
+       class="px-2 py-1 {{ app()->getLocale() === 'es' ? 'bg-zinc-900 text-white' : 'bg-white text-zinc-600 hover:bg-zinc-100' }}">
+        ES
+    </a>
+    <a href="{{ route('locale.switch', 'en') }}"
+       class="px-2 py-1 {{ app()->getLocale() === 'en' ? 'bg-zinc-900 text-white' : 'bg-white text-zinc-600 hover:bg-zinc-100' }}">
+        EN
+    </a>
+</div>
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">

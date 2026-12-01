@@ -1,0 +1,13 @@
+{
+    "status.operativo": "Operational",
+    "status.mantenimiento": "Maintenance",
+    "status.critico": "Critical",
+    "status.baja": "Retired",
+    "severity.baja": "Low",
+    "severity.media": "Medium",
+    "severity.alta": "High",
+    "severity.critica": "Critical",
+    "incident_status.abierta": "Open",
+    "incident_status.en_proceso": "In progress",
+    "incident_status.resuelta": "Resolved"
+}

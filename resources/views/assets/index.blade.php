@@ -2,12 +2,12 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Inventario de Activos OT / Red
+               {{ __('OT / Network Asset Inventory') }}
             </h2>
             @if(auth()->user()->isAdmin())
                 <a href="{{ route('assets.create') }}"
                    class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">
-                    + Nuevo Activo
+                    + {{ __('New Asset') }}
                 </a>
             @endif
         </div>
@@ -23,14 +23,14 @@
 
             {{-- Barra de filtrado rápido en cliente (JS) --}}
             <div class="bg-white p-4 shadow-sm sm:rounded-lg flex flex-col sm:flex-row gap-3">
-                <input id="assetSearch" type="text" placeholder="Buscar por nombre, IP, tipo o ubicación..."
+                <input id="assetSearch" type="text" placeholder="{{ __('Search by name, IP, type or location...') }}"
                        class="w-full sm:flex-1 border-gray-300 rounded-md shadow-sm text-sm">
                 <select id="statusFilter" class="border-gray-300 rounded-md shadow-sm text-sm">
-                    <option value="">Todos los estados</option>
-                    <option value="operativo">Operativo</option>
-                    <option value="mantenimiento">Mantenimiento</option>
-                    <option value="critico">Crítico</option>
-                    <option value="baja">Baja</option>
+                    <option value="">{{ __('All statuses') }}</option>
+                    <option value="operativo">{{ __('Operative') }}</option>
+                    <option value="mantenimiento">{{ __('Maintenance') }}</option>
+                    <option value="critico">{{ __('Critical') }}</option>
+                    <option value="baja">{{ __('Low') }}</option>
                 </select>
             </div>
 
@@ -39,13 +39,13 @@
                     <table class="min-w-full divide-y divide-gray-200 text-sm">
                         <thead class="bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase">
                             <tr>
-                                <th class="px-4 py-3">Nombre</th>
-                                <th class="px-4 py-3">Tipo</th>
-                                <th class="px-4 py-3">IP</th>
-                                <th class="px-4 py-3">Ubicación</th>
-                                <th class="px-4 py-3">Firmware</th>
-                                <th class="px-4 py-3">Estado</th>
-                                <th class="px-4 py-3 text-right">Acciones</th>
+                                <th class="px-4 py-3">{{ __('Name') }}</th>
+                                <th class="px-4 py-3">{{ __('Type') }}</th>
+                                <th class="px-4 py-3">{{ __('IP') }}</th>
+                                <th class="px-4 py-3">{{ __('Location') }}</th>
+                                <th class="px-4 py-3">{{ __('Firmware') }}</th>
+                                <th class="px-4 py-3">{{ __('Status') }}</th>
+                                <th class="px-4 py-3 text-right">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody id="assetsTableBody" class="divide-y divide-gray-200">
@@ -71,19 +71,19 @@
                                     <td class="px-4 py-3 text-gray-600">{{ $asset->location }}</td>
                                     <td class="px-4 py-3 text-gray-600">{{ $asset->firmware_version ?? '—' }}</td>
                                     <td class="px-4 py-3">
-                                        <span class="px-2 py-1 text-xs font-semibold rounded-full {{ $badge }}">
-                                            {{ ucfirst($asset->status) }}
+                                        <span class="font-mono uppercase px-1.5 py-0.5 text-[11px] border rounded-sm {{ $badge }}">
+                                            {{ __('status.' . $asset->status) }}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
-                                        <a href="{{ route('assets.show', $asset) }}" class="text-gray-600 hover:underline">Ver</a>
+                                        <a href="{{ route('assets.show', $asset) }}" class="text-gray-600 hover:underline">{{ __('View') }}</a>
                                         @if(auth()->user()->isAdmin())
-                                            <a href="{{ route('assets.edit', $asset) }}" class="text-indigo-600 hover:underline">Editar</a>
+                                            <a href="{{ route('assets.edit', $asset) }}" class="text-indigo-600 hover:underline">{{ __('Edit') }}</a>
                                             <form action="{{ route('assets.destroy', $asset) }}" method="POST" class="inline"
-                                                  onsubmit="return confirm('¿Seguro que quieres eliminar este activo?');">
+                                                  onsubmit="return confirm('{{ __('Are you sure you want to delete this asset?') }}');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:underline">Eliminar</button>
+                                                <button type="submit" class="text-red-600 hover:underline">{{ __('Delete') }}</button>
                                             </form>
                                         @endif
                                     </td>
@@ -91,7 +91,7 @@
                             @empty
                                 <tr>
                                     <td colspan="7" class="px-4 py-6 text-center text-gray-500">
-                                        No hay activos registrados todavía.
+                                        {{ __('No assets registered yet.') }}
                                     </td>
                                 </tr>
                             @endforelse
